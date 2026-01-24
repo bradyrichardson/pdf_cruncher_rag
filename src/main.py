@@ -9,7 +9,7 @@ from ollama import ChatResponse
 
 VECTOR_DB_TYPE='pinecone'
 
-
+### COMMAND LINE TOOL ###
 async def main(file_path, is_test, is_upload):
     load_dotenv()
     db = await Database.get_database(VECTOR_DB_TYPE)
@@ -53,4 +53,4 @@ if __name__ == "__main__":
         is_test = False
         print("Running in production mode.")
 
-    asyncio.run(main(file_path, is_test, False))
+    asyncio.run(main(file_path, is_test, is_upload=False)) # set upload to false by default...could make this an arg
